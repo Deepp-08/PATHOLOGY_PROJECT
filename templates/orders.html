@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<h2>Orders</h2>
+
+<a href="/create-order">Create Order</a>
+
+<ul>
+{% for o in orders %}
+<li>
+Order ID: {{ o.order_id }} |
+Patient: {{ o.patient_name }} |
+Date: {{ o.order_date }} |
+Status: {{ o.status }}
+</li>
+{% else %}
+<p>No orders yet</p>
+{% endfor %}
+</ul>
+
+{% endblock %}

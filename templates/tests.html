@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block body %}
+<h1>Tests Page</h1>
+
+<a href="/create-test">Add Test</a>
+
+<ul>
+{% for t in tests %}
+<li>{{ t.test_name }} - {{ t.test_code }}</li>
+{% else %}
+<p>No tests found</p>
+{% endfor %}
+</ul>
+
+{% endblock %}

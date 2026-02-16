@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<h2>Create Order</h2>
+
+<form method="POST">
+
+Patient Name:<br>
+<input name="name"><br><br>
+
+Phone:<br>
+<input name="phone"><br><br>
+
+Date:<br>
+<input type="date" name="date"><br><br>
+
+Select Test:<br>
+<select name="test">
+{% for t in tests %}
+<option value="{{ t.id }}">{{ t.test_name }}</option>
+{% endfor %}
+</select>
+
+<br><br>
+
+<button>Create Order</button>
+
+</form>
+
+{% endblock %}
